@@ -1,7 +1,7 @@
 import { saveVocabItem, translateSentence } from "./api.js";
 import { speakText } from "./speech.js";
 
-export function initTranslator({ showToast, onVocabSaved }) {
+export function initTranslator({ showToast, onVocabSaved, onTranslated }) {
   const sourceInput = document.getElementById("sourceInput");
   const charCount = document.getElementById("charCount");
   const clearInputBtn = document.getElementById("clearInputBtn");
@@ -25,12 +25,12 @@ export function initTranslator({ showToast, onVocabSaved }) {
   let lastResult = null;
 
   function updateLangLabels() {
-    sourceLangLabel.textContent = sourceLang === "id" ? "Indonesia" : "Inggris";
-    targetLangLabel.textContent = targetLang === "en" ? "Inggris" : "Indonesia";
+    sourceLangLabel.textContent = sourceLang === "id" ? "🇮🇩 Indonesia" : "🇬🇧 Inggris";
+    targetLangLabel.textContent = targetLang === "en" ? "🇬🇧 Inggris" : "🇮🇩 Indonesia";
     sourceInput.placeholder =
       sourceLang === "id"
-        ? "Ketik kalimat bahasa Indonesia di sini... Contoh: Saya ingin minum kopi pagi ini."
-        : "Type an English sentence here... Example: I would like to drink coffee this morning.";
+        ? "Ketik kalimat Indonesia di sini... otomatis jadi bahasa Inggris"
+        : "Type an English sentence here... automatic Indonesian translation";
   }
 
   function resetOutput() {
@@ -89,6 +89,13 @@ export function initTranslator({ showToast, onVocabSaved }) {
       copyResultBtn.disabled = false;
       saveVocabBtn.disabled = false;
       renderTips(data.tips);
+
+      if (onTranslated) {
+        onTranslated({
+          indonesian: data.source_lang === "id" ? data.source_text : data.translated_text,
+          english: data.target_lang === "en" ? data.translated_text : data.source_text,
+        });
+      }
     } catch (err) {
       if (err.name === "AbortError") return;
       translateStatus.textContent = "Gagal";
@@ -99,6 +106,17 @@ export function initTranslator({ showToast, onVocabSaved }) {
       saveVocabBtn.disabled = true;
       learningTipsBox.classList.add("hidden");
     }
+  }
+
+  function fillAndTranslate(indonesianText) {
+    sourceLang = "id";
+    targetLang = "en";
+    updateLangLabels();
+    sourceInput.value = indonesianText;
+    charCount.textContent = `${indonesianText.length} karakter`;
+    clearTimeout(debounceTimer);
+    runTranslate();
+    sourceInput.focus();
   }
 
   sourceInput.addEventListener("input", () => {
@@ -146,13 +164,7 @@ export function initTranslator({ showToast, onVocabSaved }) {
 
   quickChips.forEach((chip) => {
     chip.addEventListener("click", () => {
-      sourceLang = "id";
-      targetLang = "en";
-      updateLangLabels();
-      const sample = chip.dataset.sample || "";
-      sourceInput.value = sample;
-      charCount.textContent = `${sample.length} karakter`;
-      runTranslate();
+      fillAndTranslate(chip.dataset.sample || "");
     });
   });
 
@@ -194,4 +206,6 @@ export function initTranslator({ showToast, onVocabSaved }) {
 
   updateLangLabels();
   resetOutput();
+
+  return { fillAndTranslate };
 }

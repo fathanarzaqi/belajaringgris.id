@@ -1,12 +1,16 @@
 import { fetchLessons, saveVocabItem } from "./api.js";
 import { speakText } from "./speech.js";
 
-export async function initLessonsAndQuiz({ showToast, onVocabSaved }) {
+export async function initLessonsAndQuiz({ showToast, onVocabSaved, onSelectDailyPhrase }) {
   const categoryTabsEl = document.getElementById("lessonCategoryTabs");
   const lessonListEl = document.getElementById("lessonList");
   const quizBodyEl = document.getElementById("quizBody");
   const quizScoreEl = document.getElementById("quizScore");
   const quizTotalEl = document.getElementById("quizTotal");
+  const dailyPhraseEnEl = document.getElementById("dailyPhraseEn");
+  const dailyPhraseIdEl = document.getElementById("dailyPhraseId");
+  const dailySpeakBtn = document.getElementById("dailySpeakBtn");
+  const dailyUseBtn = document.getElementById("dailyUseBtn");
 
   let lessons = [];
   let activeCategoryIndex = 0;
@@ -16,7 +20,7 @@ export async function initLessonsAndQuiz({ showToast, onVocabSaved }) {
   } catch (err) {
     lessonListEl.innerHTML = `<p class="muted">${err.message}</p>`;
     quizBodyEl.innerHTML = `<p class="muted">${err.message}</p>`;
-    return;
+    return { selectCategoryById: () => {} };
   }
 
   function renderLessons() {
@@ -93,8 +97,29 @@ export async function initLessonsAndQuiz({ showToast, onVocabSaved }) {
     });
   }
 
-  // Kuis acak dari semua frasa materi
   const allPhrases = lessons.flatMap((cat) => cat.phrases || []);
+
+  // Isi Banner Frasa Pilihan Hari Ini
+  if (allPhrases.length > 0 && dailyPhraseEnEl && dailyPhraseIdEl) {
+    const dayIndex = new Date().getDate() % allPhrases.length;
+    const featured = allPhrases[dayIndex];
+    dailyPhraseEnEl.textContent = featured.en;
+    dailyPhraseIdEl.textContent = featured.id;
+
+    if (dailySpeakBtn) {
+      dailySpeakBtn.addEventListener("click", () => {
+        speakText(featured.en, "en").catch((err) => showToast(err.message));
+      });
+    }
+
+    if (dailyUseBtn) {
+      dailyUseBtn.addEventListener("click", () => {
+        if (onSelectDailyPhrase) onSelectDailyPhrase(featured.id);
+      });
+    }
+  }
+
+  // Kuis acak dari semua frasa materi
   let score = 0;
   let totalAnswered = 0;
 
@@ -182,4 +207,14 @@ export async function initLessonsAndQuiz({ showToast, onVocabSaved }) {
 
   renderLessons();
   renderQuizQuestion();
+
+  return {
+    selectCategoryById(categoryId) {
+      const foundIdx = lessons.findIndex((cat) => cat.id === categoryId);
+      if (foundIdx >= 0) {
+        activeCategoryIndex = foundIdx;
+        renderLessons();
+      }
+    },
+  };
 }
