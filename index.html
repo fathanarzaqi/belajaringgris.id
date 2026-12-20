@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>belajaringgris.id — Belajar & Terjemah Bahasa Inggris Otomatis</title>
+  <link rel="stylesheet" href="./static/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">EN</span>
+        <div>
+          <h1>belajaringgris.id</h1>
+          <p class="subtitle">Ketik Indonesia, otomatis terjemah Inggris</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" title="Ganti tema gelap/terang" aria-label="Ganti tema">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <!-- Info mode akses (GitHub Pages tanpa IP atau Python Lokal) -->
+    <section class="mobile-banner" aria-label="Info akses HP">
+      <div class="mobile-banner-text">
+        <span id="modeBadge" class="pill-live">Mode Web</span>
+        <code id="mobileUrlText">Memuat alamat akses...</code>
+      </div>
+      <button id="copyUrlBtn" class="btn btn-sm btn-outline" type="button">Salin Link</button>
+    </section>
+
+    <!-- Navigasi Tab (Desktop di atas, Mobile di bawah) -->
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <button class="nav-btn active" data-tab="translate" type="button">
+        <span class="nav-icon">🔤</span>
+        <span>Terjemah</span>
+      </button>
+      <button class="nav-btn" data-tab="lessons" type="button">
+        <span class="nav-icon">📘</span>
+        <span>Materi</span>
+      </button>
+      <button class="nav-btn" data-tab="quiz" type="button">
+        <span class="nav-icon">🎯</span>
+        <span>Kuis</span>
+      </button>
+      <button class="nav-btn" data-tab="saved" type="button">
+        <span class="nav-icon">⭐</span>
+        <span>Tersimpan</span>
+      </button>
+    </nav>
+
+    <!-- Konten Utama -->
+    <main class="content">
+      <!-- TAB 1: TERJEMAH OTOMATIS -->
+      <section id="tab-translate" class="tab-panel active">
+        <div class="card translator-card">
+          <div class="lang-bar">
+            <span id="sourceLangLabel" class="lang-pill active">Indonesia</span>
+            <button id="swapLangBtn" class="swap-btn" type="button" title="Tukar arah bahasa" aria-label="Tukar arah bahasa">
+              ⇄
+            </button>
+            <span id="targetLangLabel" class="lang-pill">Inggris</span>
+          </div>
+
+          <div class="input-group">
+            <label for="sourceInput" class="sr-only">Masukkan kalimat</label>
+            <textarea
+              id="sourceInput"
+              rows="4"
+              placeholder="Ketik kalimat bahasa Indonesia di sini... Contoh: Saya ingin minum kopi pagi ini."
+              autocomplete="off"
+              autocapitalize="sentences"
+            ></textarea>
+            <div class="input-footer">
+              <span id="charCount" class="muted">0 karakter</span>
+              <div class="input-actions">
+                <button id="clearInputBtn" class="btn btn-sm btn-ghost" type="button">Hapus</button>
+                <button id="translateNowBtn" class="btn btn-sm btn-primary" type="button">Terjemahkan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contoh kalimat cepat -->
+          <div class="quick-chips" aria-label="Contoh kalimat cepat">
+            <button class="chip" type="button" data-sample="Selamat pagi, apa kabar hari ini?">Selamat pagi, apa kabar?</button>
+            <button class="chip" type="button" data-sample="Saya sedang belajar bahasa Inggris setiap hari.">Belajar setiap hari</button>
+            <button class="chip" type="button" data-sample="Di mana stasiun kereta terdekat?">Tanya arah</button>
+          </div>
+
+          <div class="result-box" aria-live="polite">
+            <div class="result-header">
+              <span class="result-title">Hasil Terjemahan</span>
+              <span id="translateStatus" class="status-badge">Siap</span>
+            </div>
+
+            <p id="translatedOutput" class="translated-text placeholder">
+              Hasil bahasa Inggris akan muncul otomatis saat Anda mengetik...
+            </p>
+
+            <div class="result-actions">
+              <button id="speakResultBtn" class="btn btn-outline" type="button" disabled>
+                🔊 Dengarkan
+              </button>
+              <button id="copyResultBtn" class="btn btn-outline" type="button" disabled>
+                📋 Salin
+              </button>
+              <button id="saveVocabBtn" class="btn btn-primary" type="button" disabled>
+                ⭐ Simpan
+              </button>
+            </div>
+          </div>
+
+          <!-- Tips belajar otomatis -->
+          <div id="learningTipsBox" class="tips-box hidden">
+            <h3>💡 Catatan Belajar</h3>
+            <ul id="learningTipsList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MATERI FRASA -->
+      <section id="tab-lessons" class="tab-panel">
+        <div class="section-head">
+          <h2>Materi Kalimat Harian</h2>
+          <p class="muted">Pilih topik lalu dengarkan cara bacanya.</p>
+        </div>
+        <div id="lessonCategoryTabs" class="category-pills"></div>
+        <div id="lessonList" class="card-stack"></div>
+      </section>
+
+      <!-- TAB 3: KUIS INTERAKTIF -->
+      <section id="tab-quiz" class="tab-panel">
+        <div class="card quiz-card">
+          <div class="quiz-header">
+            <div>
+              <h2>Kuis Terjemahan</h2>
+              <p class="muted">Pilih terjemahan bahasa Inggris yang tepat.</p>
+            </div>
+            <div class="score-badge">
+              Skor: <strong id="quizScore">0</strong>/<span id="quizTotal">0</span>
+            </div>
+          </div>
+
+          <div id="quizBody" class="quiz-body">
+            <p class="muted">Memuat soal kuis...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: KOSAKATA TERSIMPAN -->
+      <section id="tab-saved" class="tab-panel">
+        <div class="section-head">
+          <h2>Kosakata Tersimpan</h2>
+          <p id="savedSubtitle" class="muted">Daftar kalimat yang sudah Anda simpan untuk latihan.</p>
+        </div>
+        <div id="savedList" class="card-stack"></div>
+      </section>
+    </main>
+
+    <!-- Toast notifikasi -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Script JS terpisah sesuai fitur agar mudah diedit di VS Code -->
+  <script type="module" src="./static/js/app.js"></script>
+</body>
+</html>

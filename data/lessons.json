@@ -1,0 +1,114 @@
+[
+  {
+    "id": "greetings",
+    "title": "Salam & Perkenalan",
+    "level": "Pemula",
+    "description": "Kalimat dasar untuk menyapa orang dan memperkenalkan diri dengan sopan.",
+    "phrases": [
+      {
+        "id": "Selamat pagi, apa kabar?",
+        "en": "Good morning, how are you?",
+        "tip": "Gunakan 'Good morning' dari bangun tidur hingga pukul 12 siang."
+      },
+      {
+        "id": "Senang bertemu denganmu.",
+        "en": "Nice to meet you.",
+        "tip": "Diucapkan saat pertama kali berkenalan dengan seseorang."
+      },
+      {
+        "id": "Nama saya Budi, saya berasal dari Indonesia.",
+        "en": "My name is Budi, I am from Indonesia.",
+        "tip": "Gunakan 'I am from...' untuk menyebutkan asal negara atau kota."
+      },
+      {
+        "id": "Saya sedang belajar bahasa Inggris setiap hari.",
+        "en": "I am learning English every day.",
+        "tip": "Pola 'am + verb-ing' menunjukkan aktivitas yang sedang berlangsung."
+      }
+    ]
+  },
+  {
+    "id": "daily",
+    "title": "Aktivitas Sehari-hari",
+    "level": "Pemula",
+    "description": "Ungkapan umum yang sering dipakai di rumah, kafe, atau saat belanja.",
+    "phrases": [
+      {
+        "id": "Saya mau pesan satu kopi panas.",
+        "en": "I would like to order one hot coffee.",
+        "tip": "'I would like to...' lebih sopan daripada 'I want...' saat memesan."
+      },
+      {
+        "id": "Berapa harga barang ini?",
+        "en": "How much does this item cost?",
+        "tip": "Bisa juga disingkat menjadi 'How much is this?'."
+      },
+      {
+        "id": "Maaf, saya tidak mengerti. Bisa ulangi pelan-pelan?",
+        "en": "Sorry, I do not understand. Could you repeat that slowly?",
+        "tip": "'Could you...' adalah cara sopan untuk meminta bantuan."
+      },
+      {
+        "id": "Saya perlu pergi ke stasiun sekarang.",
+        "en": "I need to go to the station now.",
+        "tip": "'Need to' digunakan untuk menyatakan kebutuhan yang penting."
+      }
+    ]
+  },
+  {
+    "id": "work",
+    "title": "Kerja & Kuliah",
+    "level": "Menengah",
+    "description": "Kalimat praktis untuk rapat, diskusi tim, dan komunikasi profesional.",
+    "phrases": [
+      {
+        "id": "Mari kita mulai rapatnya sekarang.",
+        "en": "Let us start the meeting now.",
+        "tip": "'Let's' adalah singkatan umum dari 'Let us' dalam percakapan."
+      },
+      {
+        "id": "Saya akan mengirimkan laporannya sore ini.",
+        "en": "I will send the report this afternoon.",
+        "tip": "Gunakan 'will + verb 1' untuk janji atau rencana cepat."
+      },
+      {
+        "id": "Apakah ada pertanyaan mengenai tugas ini?",
+        "en": "Are there any questions about this task?",
+        "tip": "Gunakan 'Are there any...' untuk menanyakan sesuatu yang jumlahnya jamak."
+      },
+      {
+        "id": "Terima kasih atas bantuan dan waktunya.",
+        "en": "Thank you for your help and time.",
+        "tip": "Ungkapan penutup yang ramah setelah dibantu rekan kerja."
+      }
+    ]
+  },
+  {
+    "id": "travel",
+    "title": "Perjalanan & Arah",
+    "level": "Pemula",
+    "description": "Kalimat penting saat bertanya arah, naik transportasi, atau di hotel.",
+    "phrases": [
+      {
+        "id": "Permisi, di mana stasiun kereta terdekat?",
+        "en": "Excuse me, where is the nearest train station?",
+        "tip": "Awali dengan 'Excuse me' sebelum bertanya kepada orang asing."
+      },
+      {
+        "id": "Saya sudah memesan kamar atas nama Andi.",
+        "en": "I have booked a room under the name Andi.",
+        "tip": "'Have booked' menyatakan reservasi yang sudah selesai dilakukan."
+      },
+      {
+        "id": "Berapa lama perjalanan ke bandara?",
+        "en": "How long does it take to get to the airport?",
+        "tip": "'How long does it take...' adalah pola standar menanyakan durasi waktu."
+      },
+      {
+        "id": "Tolong antar saya ke alamat ini.",
+        "en": "Please take me to this address.",
+        "tip": "Berguna saat menunjukkan alamat tujuan ke sopir taksi."
+      }
+    ]
+  }
+]
