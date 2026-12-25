@@ -814,6 +814,121 @@ body.dark .status-badge {
   flex-wrap: wrap;
 }
 
+/* Grammar Cards */
+.grammar-card {
+  display: grid;
+  gap: 12px;
+}
+
+.grammar-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.grammar-title {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.level-badge {
+  white-space: nowrap;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+body.dark .level-badge {
+  color: var(--primary);
+}
+
+.grammar-formula {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(20, 184, 166, 0.12));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--primary-deep);
+}
+
+body.dark .grammar-formula {
+  color: #7dd3fc;
+}
+
+.grammar-rules {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  display: grid;
+  gap: 4px;
+}
+
+.grammar-examples {
+  display: grid;
+  gap: 8px;
+}
+
+.grammar-ex-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.grammar-ex-en {
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.grammar-ex-id {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.grammar-ex-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mistake-box {
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(220, 38, 38, 0.06);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  font-size: 0.86rem;
+  display: grid;
+  gap: 4px;
+}
+
+.mistake-wrong {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.mistake-right {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.grammar-explain {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  font-size: 0.88rem;
+}
+
 /* Quiz */
 .quiz-header {
   display: flex;

@@ -5,7 +5,7 @@ import uuid
 from datetime import datetime
 from typing import Dict, List
 
-from config import DATA_DIR, LESSONS_FILE, SAVED_VOCAB_FILE
+from config import DATA_DIR, GRAMMAR_FILE, LESSONS_FILE, SAVED_VOCAB_FILE
 
 _lock = threading.Lock()
 
@@ -18,6 +18,13 @@ def load_lessons() -> List[Dict]:
     if not os.path.exists(LESSONS_FILE):
         return []
     with open(LESSONS_FILE, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_grammar() -> List[Dict]:
+    if not os.path.exists(GRAMMAR_FILE):
+        return []
+    with open(GRAMMAR_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
 
 

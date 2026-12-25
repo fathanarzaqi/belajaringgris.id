@@ -1,0 +1,298 @@
+[
+  {
+    "id": "to-be",
+    "category": "Dasar",
+    "level": "Pemula",
+    "title": "To Be (am / is / are)",
+    "summary": "Dipakai saat kalimat tidak memiliki kata kerja (menjelaskan sifat, profesi, lokasi, atau kondisi saat ini).",
+    "formula": "Subjek + am / is / are + Kata Sifat / Benda / Tempat",
+    "rules": [
+      "I -> am (I am happy)",
+      "He / She / It / Nama tunggal -> is (She is a student)",
+      "You / We / They -> are (They are at home)"
+    ],
+    "examples": [
+      {
+        "en": "I am ready to learn English.",
+        "id": "Saya siap belajar bahasa Inggris."
+      },
+      {
+        "en": "She is very kind.",
+        "id": "Dia sangat baik."
+      },
+      {
+        "en": "They are in the office.",
+        "id": "Mereka berada di kantor."
+      }
+    ],
+    "mistake": {
+      "wrong": "She are a teacher.",
+      "right": "She is a teacher.",
+      "why": "Subjek tunggal 'She' selalu berpasangan dengan 'is', bukan 'are'."
+    },
+    "quiz": [
+      {
+        "question": "My brother ___ a doctor.",
+        "options": ["am", "is", "are"],
+        "answer": "is",
+        "explanation": "'My brother' sama dengan 'He' (tunggal), jadi memakai 'is'."
+      },
+      {
+        "question": "We ___ very excited today.",
+        "options": ["am", "is", "are"],
+        "answer": "are",
+        "explanation": "Subjek 'We' selalu memakai 'are'."
+      }
+    ]
+  },
+  {
+    "id": "simple-present",
+    "category": "Tenses",
+    "level": "Pemula",
+    "title": "Simple Present Tense",
+    "summary": "Digunakan untuk kebiasaan sehari-hari, rutinitas, dan fakta umum.",
+    "formula": "(+) S + V1 (s/es)  |  (-) S + do/does not + V1  |  (?) Do/Does + S + V1?",
+    "rules": [
+      "I / You / We / They memakai kata kerja dasar (V1) dan 'do'",
+      "He / She / It menambahkan -s/-es pada kata kerja dan memakai 'does'",
+      "Setelah 'does/doesn't', kata kerja kembali ke bentuk dasar (tanpa -s)"
+    ],
+    "examples": [
+      {
+        "en": "I drink coffee every morning.",
+        "id": "Saya minum kopi setiap pagi."
+      },
+      {
+        "en": "He works in Jakarta.",
+        "id": "Dia bekerja di Jakarta."
+      },
+      {
+        "en": "Do you like spicy food?",
+        "id": "Apakah kamu suka makanan pedas?"
+      }
+    ],
+    "mistake": {
+      "wrong": "She don't work on Sunday.",
+      "right": "She doesn't work on Sunday.",
+      "why": "Subjek 'She' memakai 'does not (doesn't)', bukan 'do not (don't)'."
+    },
+    "quiz": [
+      {
+        "question": "Rina ___ to school every day.",
+        "options": ["go", "goes", "going"],
+        "answer": "goes",
+        "explanation": "'Rina' adalah subjek tunggal (She), sehingga kata kerja ditambah '-es' menjadi 'goes'."
+      },
+      {
+        "question": "___ they live near here?",
+        "options": ["Do", "Does", "Is"],
+        "answer": "Do",
+        "explanation": "Kalimat tanya dengan kata kerja 'live' dan subjek 'they' memakai 'Do'."
+      }
+    ]
+  },
+  {
+    "id": "present-continuous",
+    "category": "Tenses",
+    "level": "Pemula",
+    "title": "Present Continuous Tense",
+    "summary": "Dipakai untuk aktivitas yang sedang berlangsung tepat saat ini.",
+    "formula": "Subjek + am / is / are + Verb-ing",
+    "rules": [
+      "Jangan lupa menyertakan 'am/is/are' sebelum Verb-ing",
+      "Sering disertai keterangan waktu: now, right now, at the moment"
+    ],
+    "examples": [
+      {
+        "en": "I am studying English right now.",
+        "id": "Saya sedang belajar bahasa Inggris sekarang."
+      },
+      {
+        "en": "They are waiting for the bus.",
+        "id": "Mereka sedang menunggu bus."
+      }
+    ],
+    "mistake": {
+      "wrong": "I learning English now.",
+      "right": "I am learning English now.",
+      "why": "Verb-ing untuk kejadian sekarang harus didahului 'to be' (am/is/are)."
+    },
+    "quiz": [
+      {
+        "question": "Listen! Someone ___ at the door.",
+        "options": ["knocks", "is knocking", "knocked"],
+        "answer": "is knocking",
+        "explanation": "Kata 'Listen!' menandakan kejadian sedang berlangsung saat ini (is + Verb-ing)."
+      }
+    ]
+  },
+  {
+    "id": "simple-past",
+    "category": "Tenses",
+    "level": "Pemula",
+    "title": "Simple Past Tense",
+    "summary": "Digunakan untuk kejadian yang sudah selesai di masa lampau.",
+    "formula": "(+) S + V2  |  (-) S + did not + V1  |  (?) Did + S + V1?",
+    "rules": [
+      "Regular verb ditambah -ed (walk -> walked, study -> studied)",
+      "Irregular verb berubah bentuk (go -> went, eat -> ate, see -> saw)",
+      "Pada kalimat negatif (-) dan tanya (?), kata kerja kembali ke V1 setelah 'did'"
+    ],
+    "examples": [
+      {
+        "en": "I went to Bandung yesterday.",
+        "id": "Saya pergi ke Bandung kemarin."
+      },
+      {
+        "en": "She did not sleep well last night.",
+        "id": "Dia tidak tidur nyenyak tadi malam."
+      },
+      {
+        "en": "Did you watch the movie?",
+        "id": "Apakah kamu menonton film itu?"
+      }
+    ],
+    "mistake": {
+      "wrong": "Did you went to the market?",
+      "right": "Did you go to the market?",
+      "why": "Setelah 'Did', kata kerja harus kembali ke bentuk dasar V1 ('go'), bukan V2 ('went')."
+    },
+    "quiz": [
+      {
+        "question": "We ___ dinner together last night.",
+        "options": ["have", "had", "having"],
+        "answer": "had",
+        "explanation": "'Last night' menunjukkan masa lampau, bentuk V2 dari 'have' adalah 'had'."
+      },
+      {
+        "question": "He didn't ___ my message.",
+        "options": ["read", "reads", "reading"],
+        "answer": "read",
+        "explanation": "Setelah 'didn't', kata kerja kembali ke bentuk dasar (V1)."
+      }
+    ]
+  },
+  {
+    "id": "simple-future",
+    "category": "Tenses",
+    "level": "Pemula",
+    "title": "Simple Future (Will & Going To)",
+    "summary": "Dipakai untuk rencana, janji, atau perkiraan di masa depan.",
+    "formula": "S + will + V1   atau   S + am/is/are + going to + V1",
+    "rules": [
+      "'Will' sering dipakai untuk keputusan spontan atau janji",
+      "'Going to' sering dipakai untuk rencana yang sudah dipersiapkan sebelumnya",
+      "Keduanya selalu diikuti kata kerja dasar V1"
+    ],
+    "examples": [
+      {
+        "en": "I will call you later.",
+        "id": "Saya akan meneleponmu nanti."
+      },
+      {
+        "en": "We are going to visit Bali next month.",
+        "id": "Kami akan mengunjungi Bali bulan depan."
+      }
+    ],
+    "mistake": {
+      "wrong": "She will goes tomorrow.",
+      "right": "She will go tomorrow.",
+      "why": "Setelah 'will', kata kerja selalu V1 tanpa tambahan -s/-es."
+    },
+    "quiz": [
+      {
+        "question": "I promise I ___ help you tomorrow.",
+        "options": ["will", "did", "was"],
+        "answer": "will",
+        "explanation": "Janji untuk masa depan ('tomorrow') menggunakan 'will'."
+      }
+    ]
+  },
+  {
+    "id": "modals",
+    "category": "Kata Bantu",
+    "level": "Menengah",
+    "title": "Modal Verbs (can / should / must)",
+    "summary": "Kata bantu untuk menyatakan kemampuan (can), saran (should), dan keharusan (must).",
+    "formula": "Subjek + can / should / must + V1",
+    "rules": [
+      "can = bisa / mampu",
+      "should = sebaiknya (saran)",
+      "must = harus (kewajiban kuat)",
+      "Kata kerja setelah modal tidak pernah ditambah -s, -ed, atau -ing"
+    ],
+    "examples": [
+      {
+        "en": "You can speak English well.",
+        "id": "Kamu bisa berbicara bahasa Inggris dengan baik."
+      },
+      {
+        "en": "You should drink more water.",
+        "id": "Kamu sebaiknya minum lebih banyak air."
+      },
+      {
+        "en": "We must arrive on time.",
+        "id": "Kita harus datang tepat waktu."
+      }
+    ],
+    "mistake": {
+      "wrong": "He can to swim.",
+      "right": "He can swim.",
+      "why": "Setelah modal ('can/should/must'), tidak perlu menambahkan kata 'to'."
+    },
+    "quiz": [
+      {
+        "question": "You look tired. You ___ take a rest.",
+        "options": ["should", "did", "are"],
+        "answer": "should",
+        "explanation": "'Should' digunakan untuk memberi saran yang baik."
+      }
+    ]
+  },
+  {
+    "id": "prepositions-time-place",
+    "category": "Dasar",
+    "level": "Menengah",
+    "title": "Preposisi Waktu & Tempat (in / on / at)",
+    "summary": "Tiga kata depan paling sering dipakai untuk menunjukkan waktu dan lokasi.",
+    "formula": "in (umum/besar)  •  on (hari/permukaan)  •  at (jam/titik spesifik)",
+    "rules": [
+      "in -> bulan, tahun, negara, kota, ruangan (in July, in Jakarta)",
+      "on -> hari, tanggal, permukaan (on Monday, on the table)",
+      "at -> jam tepat, titik alamat spesifik (at 7 PM, at the station)"
+    ],
+    "examples": [
+      {
+        "en": "The meeting starts at 9 AM.",
+        "id": "Rapat dimulai pukul 9 pagi."
+      },
+      {
+        "en": "My birthday is in August.",
+        "id": "Ulang tahun saya di bulan Agustus."
+      },
+      {
+        "en": "The book is on the desk.",
+        "id": "Buku itu ada di atas meja."
+      }
+    ],
+    "mistake": {
+      "wrong": "I will meet you in Monday.",
+      "right": "I will meet you on Monday.",
+      "why": "Nama hari (Monday, Tuesday, dll) selalu menggunakan 'on', bukan 'in'."
+    },
+    "quiz": [
+      {
+        "question": "The train leaves ___ 6:30 PM.",
+        "options": ["in", "on", "at"],
+        "answer": "at",
+        "explanation": "Untuk menunjukkan jam/waktu spesifik selalu menggunakan 'at'."
+      },
+      {
+        "question": "We have an English class ___ Friday.",
+        "options": ["in", "on", "at"],
+        "answer": "on",
+        "explanation": "Nama hari ('Friday') menggunakan 'on'."
+      }
+    ]
+  }
+]

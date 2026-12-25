@@ -155,6 +155,10 @@
             <span class="muted">Pilih topik cepat</span>
           </div>
           <div class="menu-grid">
+            <button class="menu-tile" type="button" data-goto-tab="grammar">
+              <span class="tile-icon tile-sky">📐</span>
+              <span class="tile-label">Grammar</span>
+            </button>
             <button class="menu-tile" type="button" data-goto-lesson="greetings">
               <span class="tile-icon tile-blue">👋</span>
               <span class="tile-label">Salam</span>
@@ -172,12 +176,8 @@
               <span class="tile-label">Travel</span>
             </button>
             <button class="menu-tile" type="button" data-goto-tab="quiz">
-              <span class="tile-icon tile-sky">🎯</span>
+              <span class="tile-icon tile-amber">🎯</span>
               <span class="tile-label">Kuis</span>
-            </button>
-            <button class="menu-tile" type="button" data-goto-tab="saved">
-              <span class="tile-icon tile-amber">⭐</span>
-              <span class="tile-label">Tersimpan</span>
             </button>
           </div>
         </section>
@@ -201,6 +201,34 @@
         </div>
         <div id="lessonCategoryTabs" class="category-pills"></div>
         <div id="lessonList" class="card-stack"></div>
+      </section>
+
+      <!-- TAB 3: BELAJAR GRAMMAR -->
+      <section id="tab-grammar" class="tab-panel">
+        <div class="section-head">
+          <h2>Belajar Grammar</h2>
+          <p class="muted">Pahami rumus kalimat, contoh, kesalahan umum, dan latihan soal.</p>
+        </div>
+
+        <div id="grammarCategoryTabs" class="category-pills"></div>
+
+        <!-- Latihan Soal Grammar Interaktif -->
+        <div id="grammarPracticeCard" class="card grammar-practice-card">
+          <div class="quiz-header">
+            <div>
+              <h3 class="card-heading">✏️ Latihan Grammar</h3>
+              <p class="muted">Lengkapi kalimat dengan struktur yang benar.</p>
+            </div>
+            <div class="score-badge">
+              Skor: <strong id="grammarScore">0</strong>/<span id="grammarTotal">0</span>
+            </div>
+          </div>
+          <div id="grammarPracticeBody" class="quiz-body">
+            <p class="muted">Memuat latihan grammar...</p>
+          </div>
+        </div>
+
+        <div id="grammarList" class="card-stack"></div>
       </section>
 
       <!-- TAB 3: KUIS INTERAKTIF -->
@@ -238,21 +266,21 @@
         <span class="nav-icon">📘</span>
         <span>Materi</span>
       </button>
-      <button class="nav-btn" data-tab="quiz" type="button">
-        <span class="nav-icon">🎯</span>
-        <span>Kuis</span>
+      <button class="nav-btn" data-tab="grammar" type="button">
+        <span class="nav-icon">📐</span>
+        <span>Grammar</span>
       </button>
       <button class="nav-btn nav-center active" data-tab="translate" type="button" aria-label="Terjemah">
         <span class="nav-center-circle">🔤</span>
         <span class="nav-center-label">Terjemah</span>
       </button>
+      <button class="nav-btn" data-tab="quiz" type="button">
+        <span class="nav-icon">🎯</span>
+        <span>Kuis</span>
+      </button>
       <button class="nav-btn" data-tab="saved" type="button">
         <span class="nav-icon">⭐</span>
         <span>Tersimpan</span>
-      </button>
-      <button id="navQuickSpeakBtn" class="nav-btn" type="button" title="Ucapkan frasa hari ini">
-        <span class="nav-icon">🔊</span>
-        <span>Suara</span>
       </button>
     </nav>
 

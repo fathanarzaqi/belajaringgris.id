@@ -3,7 +3,7 @@ import socket
 from flask import Flask, jsonify, request, send_file, send_from_directory
 
 import config
-from services.storage import add_saved_vocab, delete_saved_vocab, load_lessons, load_saved_vocab
+from services.storage import add_saved_vocab, delete_saved_vocab, load_grammar, load_lessons, load_saved_vocab
 from services.translator import translate_text
 from services.tts import synthesize_speech
 
@@ -76,6 +76,11 @@ def api_tts():
 @app.route("/api/lessons", methods=["GET"])
 def api_lessons():
     return jsonify({"ok": True, "lessons": load_lessons()})
+
+
+@app.route("/api/grammar", methods=["GET"])
+def api_grammar():
+    return jsonify({"ok": True, "grammar": load_grammar()})
 
 
 @app.route("/api/vocab", methods=["GET"])

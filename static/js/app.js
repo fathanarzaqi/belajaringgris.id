@@ -1,4 +1,5 @@
 import { deleteVocabItem, detectBackendMode, fetchSavedVocab } from "./api.js";
+import { initGrammar } from "./grammar.js";
 import { initLessonsAndQuiz } from "./lessons.js";
 import { speakText } from "./speech.js";
 import { initTranslator } from "./translator.js";
@@ -284,6 +285,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       switchTab("translate");
       translatorApi.fillAndTranslate(indonesian);
     },
+  });
+
+  await initGrammar({
+    showToast,
+    onVocabSaved: loadAndRenderSavedVocab,
   });
 
   // Hubungkan Grid Menu Cepat ke Tab & Topik Materi

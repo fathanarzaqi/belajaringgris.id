@@ -77,6 +77,21 @@ export async function fetchLessons() {
   throw new Error("Format materi belajar tidak valid.");
 }
 
+export async function fetchGrammar() {
+  const mode = await detectBackendMode();
+  const url = mode.hasPythonBackend ? "./api/grammar" : "./data/grammar.json";
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("Gagal memuat materi grammar.");
+  }
+
+  const data = await response.json();
+  if (Array.isArray(data)) return data;
+  if (data && data.ok && Array.isArray(data.grammar)) return data.grammar;
+  throw new Error("Format materi grammar tidak valid.");
+}
+
 function readLocalVocab() {
   try {
     const raw = localStorage.getItem(VOCAB_STORAGE_KEY);
