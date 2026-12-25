@@ -1,8 +1,8 @@
-import { deleteVocabItem, detectBackendMode, fetchSavedVocab } from "./api.js";
-import { initGrammar } from "./grammar.js";
-import { initLessonsAndQuiz } from "./lessons.js";
-import { speakText } from "./speech.js";
-import { initTranslator } from "./translator.js";
+import { deleteVocabItem, detectBackendMode, fetchSavedVocab } from "./api.js?v=4";
+import { initGrammar } from "./grammar.js?v=4";
+import { initLessonsAndQuiz } from "./lessons.js?v=4";
+import { speakText } from "./speech.js?v=4";
+import { initTranslator } from "./translator.js?v=4";
 
 const HISTORY_STORAGE_KEY = "belajaringgris_recent_history_v1";
 const STARTER_HISTORY = [
@@ -269,6 +269,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   initTheme();
   initAccessBanner();
 
+  let lessonsApi = null;
+
   const translatorApi = initTranslator({
     showToast,
     onVocabSaved: loadAndRenderSavedVocab,
@@ -278,24 +280,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     },
   });
 
-  const lessonsApi = await initLessonsAndQuiz({
-    showToast,
-    onVocabSaved: loadAndRenderSavedVocab,
-    onSelectDailyPhrase: (indonesian) => {
-      switchTab("translate");
-      translatorApi.fillAndTranslate(indonesian);
-    },
-  });
-
-  await initGrammar({
-    showToast,
-    onVocabSaved: loadAndRenderSavedVocab,
-  });
-
-  // Hubungkan Grid Menu Cepat ke Tab & Topik Materi
+  // Hubungkan Grid Menu Cepat ke Tab & Topik Materi langsung tanpa menunggu fetch selesai
   document.querySelectorAll("[data-goto-lesson]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      lessonsApi.selectCategoryById(btn.dataset.gotoLesson);
+      if (lessonsApi) lessonsApi.selectCategoryById(btn.dataset.gotoLesson);
       switchTab("lessons");
     });
   });
@@ -316,5 +304,22 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   renderRecentHistory((text) => translatorApi.fillAndTranslate(text));
-  loadAndRenderSavedVocab();
+
+  await Promise.allSettled([
+    initLessonsAndQuiz({
+      showToast,
+      onVocabSaved: loadAndRenderSavedVocab,
+      onSelectDailyPhrase: (indonesian) => {
+        switchTab("translate");
+        translatorApi.fillAndTranslate(indonesian);
+      },
+    }).then((api) => {
+      lessonsApi = api;
+    }),
+    initGrammar({
+      showToast,
+      onVocabSaved: loadAndRenderSavedVocab,
+    }),
+    loadAndRenderSavedVocab(),
+  ]);
 });

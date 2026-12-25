@@ -1,5 +1,5 @@
-import { fetchGrammar, saveVocabItem } from "./api.js";
-import { speakText } from "./speech.js";
+import { fetchGrammar, saveVocabItem } from "./api.js?v=4";
+import { speakText } from "./speech.js?v=4";
 
 export async function initGrammar({ showToast, onVocabSaved }) {
   const categoryTabsEl = document.getElementById("grammarCategoryTabs");
@@ -277,7 +277,12 @@ export async function initGrammar({ showToast, onVocabSaved }) {
     practiceBodyEl.append(topicLabel, qEl, optionsEl, explainEl, feedbackEl);
   }
 
-  renderCategoryTabs();
-  renderTopics();
-  renderPracticeQuestion();
+  try {
+    renderCategoryTabs();
+    renderTopics();
+    renderPracticeQuestion();
+  } catch (err) {
+    grammarListEl.innerHTML = `<p class="muted">Gagal menampilkan materi grammar: ${err.message}</p>`;
+    practiceBodyEl.innerHTML = `<p class="muted">Gagal menampilkan latihan grammar: ${err.message}</p>`;
+  }
 }

@@ -1,5 +1,5 @@
 // Modul komunikasi API (otomatis mendeteksi Mode Server Python atau Mode GitHub Pages Statis)
-import { translateInBrowser } from "./fallback-translator.js";
+import { translateInBrowser } from "./fallback-translator.js?v=4";
 
 const VOCAB_STORAGE_KEY = "belajaringgris_saved_vocab_v1";
 let backendCheckPromise = null;
@@ -10,6 +10,14 @@ export async function detectBackendMode() {
   if (backendCheckPromise) return backendCheckPromise;
 
   backendCheckPromise = (async () => {
+    if (window.location.hostname.endsWith("github.io")) {
+      cachedBackendInfo = {
+        hasPythonBackend: false,
+        mobileUrl: window.location.href,
+      };
+      return cachedBackendInfo;
+    }
+
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 1500);
     try {

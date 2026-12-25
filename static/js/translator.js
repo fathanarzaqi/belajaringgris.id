@@ -1,5 +1,5 @@
-import { saveVocabItem, translateSentence } from "./api.js";
-import { speakText } from "./speech.js";
+import { saveVocabItem, translateSentence } from "./api.js?v=4";
+import { speakText } from "./speech.js?v=4";
 
 export function initTranslator({ showToast, onVocabSaved, onTranslated }) {
   const sourceInput = document.getElementById("sourceInput");

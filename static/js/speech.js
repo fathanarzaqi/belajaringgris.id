@@ -1,5 +1,5 @@
 // Modul pengucapan audio (menggunakan /api/tts di Mode Python, atau Web Speech API di Mode GitHub Pages)
-import { detectBackendMode } from "./api.js";
+import { detectBackendMode } from "./api.js?v=4";
 
 let currentAudio = null;
 

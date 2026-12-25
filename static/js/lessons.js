@@ -1,5 +1,5 @@
-import { fetchLessons, saveVocabItem } from "./api.js";
-import { speakText } from "./speech.js";
+import { fetchLessons, saveVocabItem } from "./api.js?v=4";
+import { speakText } from "./speech.js?v=4";
 
 export async function initLessonsAndQuiz({ showToast, onVocabSaved, onSelectDailyPhrase }) {
   const categoryTabsEl = document.getElementById("lessonCategoryTabs");
